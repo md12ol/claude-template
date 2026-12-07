@@ -504,6 +504,7 @@ while read -r f; do
     case "$f" in
         *.json) continue ;;
         codex/skills/*) continue ;;                       # generated; the generator is checked instead
+        LICENSE) continue ;;                              # standard license text; a header would alter it
         *.md)
             if head -1 "$ROOT/$f" | grep -q '^---$'; then
                 # A skill: its frontmatter description IS the docstring.
